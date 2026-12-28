@@ -207,7 +207,7 @@ ctsa, geo_mean, geo_std, thresholds = load_ctsa_checkpoint(
 ## Quick Start
 
 ### 1. Live Asynchronous Evaluation (Real Concurrent VLM + VLA, Zero Stall)
-`run_scripts/eval_live_async.sh` runs genuine concurrent inference with zero precomputed anchors: at $t=0$, a background thread sends the live `agentview` frame to the VLM server while frozen $\pi_{0.5}$ executes uninterrupted at control rate, polling non-blockingly at five-step chunk boundaries (`vlm_stall_s = 0.0`).
+`run_scripts/eval_live_async.sh` runs genuine concurrent inference with zero precomputed anchors: at $t=0$, a background thread sends the live `agentview` frame to the VLM server while frozen $\pi_{0.5}$ executes uninterrupted at control rate, polling non-blockingly at five-step chunk boundaries (`< 0.1 ms` measured control-loop wait).
 
 ```bash
 export VLA_CKPT=/path/to/RLinf-Pi05-LIBERO-130-fullshot-SFT
@@ -228,6 +228,7 @@ bash run_scripts/eval_main.sh
 ```
 Ablations are supported directly via CLI flags on `scripts/eval_s2ctrl.py`:
 - `--disable-ctsa`: Evaluate without CTSA gating.
+- `--tuned-heuristic`: Tightened geometric heuristic baseline without CTSA or grasp recovery.
 - `--disable-target-redirection` / `--disable-destination-redirection` / `--disable-grasp-recovery`: Channel ablations.
 - `--ready-step <K>`: Controlled asynchronous anchor arrival lag sweep (default `15`).
 
