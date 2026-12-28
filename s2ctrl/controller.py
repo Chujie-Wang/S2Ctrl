@@ -26,6 +26,7 @@ class S2CtrlConfig:
     use_grasp_recovery: bool = True
     use_destination_redirection: bool = True
     use_rack_guard: bool = True
+    tuned_heuristic: bool = False
     live_vlm: bool = False
     vlm_endpoint: str = "http://127.0.0.1:8000/v1/chat/completions"
     vlm_model: str = "Qwen3.8-27B"
@@ -189,6 +190,8 @@ class S2CtrlController:
         lift_onset_d_dest = None
         empty_consec = 0
         target_consec = 0
+        off_consec = 0
+        low_consec = 0
         target_prev_dist = None
         target_used = 0
         dest_used = 0
@@ -198,6 +201,7 @@ class S2CtrlController:
         ctsa_approved = 0
         ctsa_rejected = 0
         ctsa_kernel_s = 0.0
+        vlm_wait_s = 0.0
         fast_loop_overhead_s = 0.0
         events_log = []
 
@@ -228,12 +232,16 @@ class S2CtrlController:
             eef_hist[t] = cur_eef.copy()
             gap_hist[t] = cur_gap
 
-            if async_client is not None and (not anchor_published) and async_client.is_ready():
-                anchor_published = True
-                anchor_arrival_step = t
-                spec = build_anchor_spec(async_client.anchor, cam, table_z_eff, is_floor, t)
-                if spec is not None and lift_onset_step is not None and lift_onset_d_dest is None:
-                    lift_onset_d_dest = float(np.linalg.norm(spec.p_dst[:2] - cur_eef[:2]))
+            if async_client is not None and not anchor_published:
+                t_w0 = time.perf_counter()
+                is_rdy = async_client.is_ready()
+                vlm_wait_s += time.perf_counter() - t_w0
+                if is_rdy:
+                    anchor_published = True
+                    anchor_arrival_step = t
+                    spec = build_anchor_spec(async_client.anchor, cam, table_z_eff, is_floor, t)
+                    if spec is not None and lift_onset_step is not None and lift_onset_d_dest is None:
+                        lift_onset_d_dest = float(np.linalg.norm(spec.p_dst[:2] - cur_eef[:2]))
 
             ready = (spec is not None) and (t >= spec.t_ready)
             if ready and active_op is None:
@@ -363,14 +371,24 @@ class S2CtrlController:
                                 if vn >= 0.020
                                 else 0.0
                             )
-                            strictly_away = (target_prev_dist is None) or (dist_xy > target_prev_dist + 0.005)
-                            off_heading = vn >= 0.020 and ang > 58.0 and dist_xy > 0.130 and strictly_away and t <= 65
-                            low_off_tgt = cur_eef[2] < z_tgt_c + 0.072 and dist_xy > 0.125 and (vn < 0.016 or ang > 48.0)
-                            target_consec = (target_consec + 1) if (off_heading or low_off_tgt) else 0
-                            target_prev_dist = dist_xy
-                            far_away_diverge = vn >= 0.025 and ang > 80.0 and dist_xy > 0.145 and t <= 65
-                            if target_consec >= 2 or (far_away_diverge and target_consec >= 1) or (low_off_tgt and cur_eef[2] < z_tgt_c + 0.045):
-                                if self.cfg.use_ctsa and self.ctsa is not None:
+                            if self.cfg.tuned_heuristic:
+                                strictly_away = (target_prev_dist is None) or (dist_xy > target_prev_dist + 0.008)
+                                off_heading = vn >= 0.024 and ang > 75.0 and dist_xy > 0.160 and strictly_away and t <= 65
+                                low_off_tgt = cur_eef[2] < z_tgt_c + 0.055 and dist_xy > 0.155 and (vn < 0.012 or ang > 60.0)
+                                off_consec = (off_consec + 1) if off_heading else 0
+                                low_consec = (low_consec + 1) if low_off_tgt else 0
+                                target_prev_dist = dist_xy
+                                trigger_target = off_consec >= 3 or low_consec >= 2
+                            else:
+                                strictly_away = (target_prev_dist is None) or (dist_xy > target_prev_dist + 0.005)
+                                off_heading = vn >= 0.020 and ang > 58.0 and dist_xy > 0.130 and strictly_away and t <= 65
+                                low_off_tgt = cur_eef[2] < z_tgt_c + 0.072 and dist_xy > 0.125 and (vn < 0.016 or ang > 48.0)
+                                target_consec = (target_consec + 1) if (off_heading or low_off_tgt) else 0
+                                target_prev_dist = dist_xy
+                                far_away_diverge = vn >= 0.025 and ang > 80.0 and dist_xy > 0.145 and t <= 65
+                                trigger_target = target_consec >= 2 or (far_away_diverge and target_consec >= 1) or (low_off_tgt and cur_eef[2] < z_tgt_c + 0.045)
+                            if trigger_target:
+                                if (not self.cfg.tuned_heuristic) and self.cfg.use_ctsa and self.ctsa is not None:
                                     u, pr, ph, dp, ks = self._evaluate_ctsa(
                                         cur_eef, cur_gap, spec, cached_chunk, cam, table_z_eff,
                                         eef_hist, gap_hist, min_d_tgt, 0.0, 0.0, t,
@@ -411,7 +429,7 @@ class S2CtrlController:
                                     ctsa_rejected += 1
                                     target_consec = 0
 
-                    if self.cfg.use_grasp_recovery and active_op is None and recovery_used < 2 and lift_onset_step is not None and last_grip_cmd > 0.0:
+                    if (not self.cfg.tuned_heuristic) and self.cfg.use_grasp_recovery and active_op is None and recovery_used < 2 and lift_onset_step is not None and last_grip_cmd > 0.0:
                         empty_consec = (empty_consec + 1) if cur_gap <= 0.0026 else 0
                         if empty_consec >= 2:
                             if self.cfg.use_ctsa and self.ctsa is not None:
@@ -532,7 +550,8 @@ class S2CtrlController:
             "ctsa_rejected": ctsa_rejected,
             "ctsa_kernel_ms_per_call": round(ctsa_kernel_s * 1000.0 / max(ctsa_calls, 1), 3),
             "fast_loop_overhead_ms_per_step": round(fast_loop_overhead_s * 1000.0 / max(t, 1), 4),
-            "vlm_stall_s": 0.0,
+            "vlm_wait_ms": round(vlm_wait_s * 1000.0, 4),
+            "vlm_stall_s": round(vlm_wait_s, 6),
             "rollout_wall_s": round(time.monotonic() - t_rollout, 3),
             "total_wall_s": round(time.monotonic() - t0_wall, 3),
         }
