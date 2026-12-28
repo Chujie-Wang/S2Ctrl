@@ -2,7 +2,7 @@
 
 # S²Ctrl: Speculative Steering for Non-Blocking VLA Control
 
-**Chujie Wang**<sup>1*</sup>, **Yuhao Pan**<sup>2*</sup>, **Sibo He**<sup>3*</sup>, **Zien Wang**<sup>2</sup>, **Xi Chen**<sup>1†</sup>, **Chu He**<sup>1†</sup>
+**Chujie Wang**<sup>1*</sup>, **Yuhao Pan**<sup>2*</sup>, **Sibo He**<sup>3*</sup>, **Zien Wang**<sup>2</sup>, **Wenchao Xu**<sup>2</sup>, **Xi Chen**<sup>1†</sup>, **Chu He**<sup>1†</sup>
 
 <sup>1</sup>Wuhan University &nbsp;&nbsp; <sup>2</sup>The Hong Kong University of Science and Technology &nbsp;&nbsp; <sup>3</sup>Xidian University  
 <sup>*</sup>Equal contribution. &nbsp;&nbsp; <sup>†</sup>Corresponding authors. &nbsp;&nbsp; Contact: [`chujie@whu.edu.cn`](mailto:chujie@whu.edu.cn)
@@ -259,7 +259,7 @@ If you find **S²Ctrl** useful in your research, please consider citing:
 ```bibtex
 @article{wang2026s2ctrl,
   title   = {S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control},
-  author  = {Chujie Wang and Yuhao Pan and Sibo He and Zien Wang and Xi Chen and Chu He},
+  author  = {Chujie Wang and Yuhao Pan and Sibo He and Zien Wang and Wenchao Xu and Xi Chen and Chu He},
   journal = {arXiv preprint},
   year    = {2026}
 }
