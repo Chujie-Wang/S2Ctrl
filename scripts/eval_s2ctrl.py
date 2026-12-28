@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--vlm-model", type=str, default="Qwen3.8-27B")
     ap.add_argument("--max-episodes", type=int, default=0)
     ap.add_argument("--disable-ctsa", action="store_true")
+    ap.add_argument("--tuned-heuristic", action="store_true")
     ap.add_argument("--disable-target-redirection", action="store_true")
     ap.add_argument("--disable-destination-redirection", action="store_true")
     ap.add_argument("--disable-grasp-recovery", action="store_true")
@@ -89,17 +90,20 @@ def main():
         policy = LeRobotPi05Policy(args.vla_checkpoint, tokenizer_name=str(args.tokenizer) if args.tokenizer else None)
 
     direct_only = args.mode == "direct"
+    use_ctsa = (not args.disable_ctsa) and (not args.tuned_heuristic)
+    use_grasp_recovery = (not args.disable_grasp_recovery) and (not args.tuned_heuristic)
     ctsa = geo_mean = geo_std = thresholds = None
-    if not direct_only and not args.disable_ctsa:
+    if not direct_only and use_ctsa:
         ctsa, geo_mean, geo_std, thresholds = load_ctsa_checkpoint(args.ctsa_checkpoint, policy.device)
 
     cfg = S2CtrlConfig(
         ready_step=args.ready_step,
         chunk_exec=args.chunk_exec,
-        use_ctsa=not args.disable_ctsa,
+        use_ctsa=use_ctsa,
         use_target_redirection=not args.disable_target_redirection,
-        use_grasp_recovery=not args.disable_grasp_recovery,
+        use_grasp_recovery=use_grasp_recovery,
         use_destination_redirection=not args.disable_destination_redirection,
+        tuned_heuristic=args.tuned_heuristic,
         live_vlm=args.live_vlm,
         vlm_endpoint=args.vlm_endpoint,
         vlm_model=args.vlm_model,
@@ -143,12 +147,12 @@ def main():
         if args.live_vlm and not direct_only:
             arr = rec.get("live_vlm_arrival_step")
             vlm_s = rec.get("live_vlm_wall_s", 0.0)
-            stall_s = rec.get("vlm_stall_s", 0.0)
+            wait_ms = rec.get("vlm_wait_ms", 0.0)
             ctsa_ms = rec.get("ctsa_kernel_ms_per_call", 0.0)
             print(
                 f"[live {args.worker_id} n={ran}] {cid} success={int(rec['success'])} steps={rec['steps']} "
                 f"rollout={rec['rollout_wall_s']:.2f}s | vlm={vlm_s:.2f}s (arrived@step={arr}) | "
-                f"stall={stall_s:.2f}s | ctsa={ctsa_ms:.2f}ms | "
+                f"wait={wait_ms:.3f}ms | ctsa={ctsa_ms:.2f}ms | "
                 f"ops=({rec['target_redirection']},{rec['destination_redirection']},{rec['grasp_recovery']})",
                 flush=True,
             )
@@ -163,15 +167,17 @@ def main():
         sr = 100.0 * sum(int(r["success"]) for r in records) / len(records)
         vlm_lat = [float(r["live_vlm_wall_s"]) for r in records if r.get("live_vlm_wall_s", 0.0) > 0.0]
         arr_steps = [int(r["live_vlm_arrival_step"]) for r in records if r.get("live_vlm_arrival_step") is not None]
-        stalls = [float(r.get("vlm_stall_s", 0.0)) for r in records]
+        waits_ms = [float(r.get("vlm_wait_ms", 0.0)) for r in records]
         ctsa_ms = [float(r["ctsa_kernel_ms_per_call"]) for r in records if r.get("ctsa_calls", 0) > 0]
         med_vlm = statistics.median(vlm_lat) if vlm_lat else 0.0
         med_arr = statistics.median(arr_steps) if arr_steps else -1
         med_ctsa = statistics.median(ctsa_ms) if ctsa_ms else 0.0
-        max_stall = max(stalls) if stalls else 0.0
+        mean_wait_ms = statistics.mean(waits_ms) if waits_ms else 0.0
+        max_wait_ms = max(waits_ms) if waits_ms else 0.0
         print(
             f"[live summary] n={len(records)} sr={sr:.2f}% | median_vlm={med_vlm:.2f}s "
-            f"median_arrival_step={med_arr} | max_vlm_stall={max_stall:.3f}s | median_ctsa={med_ctsa:.2f}ms",
+            f"median_arrival_step={med_arr} | mean_vlm_wait={mean_wait_ms:.3f}ms max_vlm_wait={max_wait_ms:.3f}ms | "
+            f"median_ctsa={med_ctsa:.2f}ms",
             flush=True,
         )
 
