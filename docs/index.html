@@ -83,7 +83,12 @@
           </div>
 
           <div class="resource-actions" aria-label="Project links">
-            <span class="resource-button is-disabled" aria-disabled="true" title="Paper link coming soon">
+            <a
+              class="resource-button primary"
+              href="https://arxiv.org/abs/2612.45130"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span class="button-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -93,11 +98,10 @@
                 </svg>
               </span>
               Paper
-              <em class="soon-tag">Soon</em>
-            </span>
+            </a>
 
             <a
-              class="resource-button primary"
+              class="resource-button"
               href="https://github.com/Chujie-Wang/S2Ctrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -221,12 +225,12 @@
           </p>
           <p>
             Across <strong>10,000 paired episodes</strong> on LIBERO and LIBERO-Pro, S<sup>2</sup>Ctrl improves the
-            average success rate of π<sub>0.5</sub> by <strong>3.31 percentage points</strong>
-            over four generalization perturbations—including an average gain of <strong>7.15 percentage points</strong>
-            under position and task perturbations—while maintaining comparable in-distribution performance. Ablation
-            studies further show that CTSA reduces harmful interventions by <strong>90.4%</strong>. Moreover,
-            S<sup>2</sup>Ctrl transfers across VLMs and VLA implementations without retraining, offering a lightweight,
-            non-blocking, and transferable paradigm for coordinating independently pretrained VLMs and VLAs.
+            average success rate of π<sub>0.5</sub> by <strong>3.31 percentage points</strong> over four perturbation
+            types and by <strong>7.15 points</strong> under position and task perturbations. On standard LIBERO, it
+            maintains comparable in-distribution performance. Ablation studies further show that CTSA reduces harmful
+            interventions by <strong>90.4%</strong>. Moreover, S<sup>2</sup>Ctrl transfers across VLMs and VLA
+            implementations without retraining, offering a lightweight, non-blocking, and transferable paradigm for
+            coordinating independently pretrained VLMs and VLAs.
           </p>
         </div>
 
@@ -249,10 +253,10 @@
           </article>
           <article>
             <span>03</span>
-            <h3>Generalization &amp; transfer</h3>
+            <h3>Generalization &amp; skill preservation</h3>
             <p>
-              Wins all 50/50 matched cohorts on Position + Task (+7.15 pp) and transfers with zero retraining to
-              Qwen3.5-9B and an independent LeRobot implementation of π<sub>0.5</sub>.
+              Improves LIBERO-Pro success by +3.31 pp (+7.15 pp on Position + Task, 50/50 cohorts) mainly by preserving
+              existing policy skills, and transfers with zero retraining to Qwen3.5-9B and LeRobot π<sub>0.5</sub>.
             </p>
           </article>
         </div>
@@ -554,10 +558,10 @@
           </button>
         </div>
         <pre id="bibtex-block" aria-label="BibTeX citation"><code>@article{wang2026s2ctrl,
-  title   = {S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control},
-  author  = {Chujie Wang and Yuhao Pan and Sibo He and Zien Wang and Wenchao Xu and Xi Chen and Chu He},
-  journal = {arXiv preprint},
-  year    = {2026}
+  title={{S$^2$Ctrl}: Speculative Steering for Non-Blocking {VLA} Control},
+  author={Chujie Wang and Yuhao Pan and Sibo He and Zien Wang and Wenchao Xu and Xi Chen and Chu He},
+  journal={arXiv preprint arXiv:2612.45130},
+  year={2026}
 }</code></pre>
       </section>
 
@@ -569,6 +573,7 @@
           <p>
             <strong>S<sup>2</sup>Ctrl: Speculative Steering for Non-Blocking VLA Control.</strong>
             Wuhan University · HKUST · Xidian University.
+            <a href="https://arxiv.org/abs/2612.45130" target="_blank" rel="noopener noreferrer">arXiv Paper ↗</a> ·
             <a href="https://github.com/Chujie-Wang/S2Ctrl" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
           </p>
         </div>
