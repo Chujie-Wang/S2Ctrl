@@ -17,7 +17,9 @@
   <a href="checkpoints/ctsa_s2ctrl.pt">
     <img src="https://img.shields.io/badge/CTSA_Weights-1.71M_(6.6_MB)-0D1B2A?style=for-the-badge&logo=pytorch&logoColor=white" alt="CTSA Weights">
   </a>
-  <img src="https://img.shields.io/badge/Paper-Coming_Soon-8C96A0?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper Coming Soon">
+  <a href="https://arxiv.org/abs/2612.45130">
+    <img src="https://img.shields.io/badge/arXiv-2612.45130-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.45130">
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-526071?style=for-the-badge" alt="MIT License">
   </a>
@@ -180,7 +182,7 @@ pip install -e .
 
 2. Install the upstream simulation and frozen foundation model environments according to their official repositories:
    - **LIBERO & LIBERO-Pro** benchmarks (`libero`, `robosuite`, `mujoco`).
-   - **Frozen VLA backend:** `RLinf` (`RLinf-Pi05-LIBERO-130-fullshot-SFT`) and/or `lerobot` (`lerobot/pi05_libero_finetuned`).
+   - **Frozen VLA backend:** `RLinf` ([`RLinf/RLinf-Pi05-LIBERO-130-fullshot-SFT`](https://huggingface.co/RLinf/RLinf-Pi05-LIBERO-130-fullshot-SFT)) and/or `lerobot` ([`lerobot/pi05_libero_finetuned`](https://huggingface.co/lerobot/pi05_libero_finetuned)).
    - **Frozen VLM server (for live async or anchor grounding):** `vLLM` serving an OpenAI-compatible chat completions endpoint (e.g., `Qwen3.8-27B` or `Qwen3.5-9B`).
 
 ---
@@ -259,10 +261,10 @@ If you find **S²Ctrl** useful in your research, please consider citing:
 
 ```bibtex
 @article{wang2026s2ctrl,
-  title   = {S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control},
-  author  = {Chujie Wang and Yuhao Pan and Sibo He and Zien Wang and Wenchao Xu and Xi Chen and Chu He},
-  journal = {arXiv preprint},
-  year    = {2026}
+  title={{S$^2$Ctrl}: Speculative Steering for Non-Blocking {VLA} Control},
+  author={Chujie Wang and Yuhao Pan and Sibo He and Zien Wang and Wenchao Xu and Xi Chen and Chu He},
+  journal={arXiv preprint arXiv:2612.45130},
+  year={2026}
 }
 ```
 
