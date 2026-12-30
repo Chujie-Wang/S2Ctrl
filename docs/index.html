@@ -461,10 +461,28 @@
           </figure>
 
           <figure class="figure-card wide">
+            <div class="figure-media zoomable" data-lightbox-src="./assets/figures/fig_ctsa_selectivity.png" data-lightbox-caption="Intervention selectivity across five gate architectures on four unseen LIBERO-90 scenes (3 seeds, mean ± std): at ≤1% harm FPR, Full CTSA achieves 3.5× the recall of a 34-D geometry-only MLP (82.4% vs. 23.5%).">
+              <img
+                src="./assets/figures/fig_ctsa_selectivity.png"
+                alt="Intervention selectivity curves and low-risk recall comparison across five gate architectures on four unseen LIBERO-90 scenes over 3 seeds"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Why cross-temporal semantic alignment beats geometry-only gating.</strong>
+              Across four unseen LIBERO-90 scenes (3 seeds), stripping visual-semantic tokens collapses target-redirection
+              recall at ≤1% harm FPR by <strong>3.5×</strong> (<strong>82.4%</strong> vs. <strong>23.5%</strong> for a
+              34-D geometry-only MLP, with wider 880K MLPs showing no gain). Adding explicit comparative readout
+              <em>H</em><sub>tgt</sub> − <em>H</em><sub>π</sub> further lifts low-risk recall from 68.7% to 82.4%
+              (AUROC 0.918 → 0.974).
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card wide">
             <div class="figure-media zoomable" data-lightbox-src="./assets/figures/fig3_systems.png" data-lightbox-caption="Effect of VLM anchor delivery delay (0–5 s) on success and steering operations, plus success vs. execution cost against Harness VLA.">
               <img
                 src="./assets/figures/fig3_systems.png"
-                alt="Figure 3: Anchor delivery lag sweep from 0 to 5 seconds and Pareto comparison of success rate versus environment steps against Harness VLA"
+                alt="Anchor delivery lag sweep from 0 to 5 seconds and Pareto comparison of success rate versus environment steps against Harness VLA"
                 loading="lazy"
               />
             </div>
@@ -482,7 +500,7 @@
             <div class="figure-media zoomable" data-lightbox-src="./assets/figures/fig4_xray.png" data-lightbox-caption="CTSA score space across 5,034 target-redirection calls, episode step savings on 330 rescues, and breakdown of all 85 harms across 10,000 pairs.">
               <img
                 src="./assets/figures/fig4_xray.png"
-                alt="Figure 4: CTSA rescue vs harm score distribution, 37.6 percent episode step reduction on rescues, and harm taxonomy across 10,000 pairs"
+                alt="CTSA rescue vs harm score distribution, 37.6 percent episode step reduction on rescues, and harm taxonomy across 10,000 pairs"
                 loading="lazy"
               />
             </div>
@@ -491,7 +509,7 @@
               (a) Across 5,034 target-redirection evaluations, CTSA cleanly separates rescues from false triggers.
               (b) Rescued episodes finish <strong>37.6% faster</strong> (166 vs. 266 steps on average) rather than
               exhausting the horizon. (c) 60% of all harms stem from upstream RGB appearance-swap mis-grounding under
-              Object perturbations, which drops from 12 to 0 with oracle 3D anchors.
+              Object perturbations, which drops from 13 to 0 with oracle 3D anchors.
             </figcaption>
           </figure>
 

@@ -242,8 +242,11 @@ function ablationMarkup() {
         <span>Core Finding</span>
         <p>
           <strong>91.5%</strong> of the 141 successes recovered by restoring CTSA occur on Object, Language, and
-          Standard, where Direct already succeeds in 998/1,200 episodes. Even tightly tuned geometric heuristics without
-          CTSA still incur 124 harms (65.85% overall vs. S<sup>2</sup>Ctrl's <strong>70.90%</strong>, <em>p</em> = 2.83×10⁻¹²).
+          Standard, where Direct already succeeds in 998/1,200 episodes. At nearly identical intervention rates
+          (7.85% vs. 8.10%), S<sup>2</sup>Ctrl achieves <strong>7× as many net rescues</strong> as a 34-D
+          geometry-only gate trained on the same LIBERO-90 counterfactuals (<strong>+56 vs. +8</strong>;
+          70.90% vs. 68.40%, <em>p</em> = 5.45×10⁻⁵) and cuts harms from 124 to 19 vs. Tuned heuristic
+          (<em>p</em> = 2.83×10⁻¹²).
         </p>
       </div>
 
@@ -266,13 +269,17 @@ function ablationMarkup() {
           </thead>
           <tbody>
             <tr><th>Direct (π<sub>0.5</sub>)</th><td>41.00</td><td>47.25</td><td>73.25</td><td>87.00</td><td>62.13</td><td>89.25</td><td>67.55</td><td>0.00</td><td>—</td><td>—</td></tr>
+            <tr class="group-row"><td colspan="11">Selectivity: geometric vs. learned gating</td></tr>
             <tr class="warn-row"><th>S<sup>2</sup>Ctrl w/o CTSA</th><td>43.00</td><td>59.25</td><td>61.75</td><td>75.25</td><td>59.81</td><td>80.00</td><td>63.85</td><td>21.90</td><td>111 / 197</td><td class="gain-neg">−86</td></tr>
             <tr><th>Tuned heuristic (no CTSA)</th><td>46.25</td><td>55.75</td><td>67.00</td><td>79.00</td><td>62.00</td><td>81.25</td><td>65.85</td><td>15.25</td><td>87 / 124</td><td class="gain-neg">−37</td></tr>
-            <tr><th>Destination-only (no CTSA)</th><td>50.50</td><td>48.50</td><td>75.25</td><td>86.75</td><td>65.25</td><td>90.25</td><td>70.25</td><td>5.10</td><td>50 / 9</td><td class="gain-pos">+41</td></tr>
+            <tr><th>S<sup>2</sup>Ctrl w/o grasp recovery</th><td>49.50</td><td>55.50</td><td>72.00</td><td>86.00</td><td>65.75</td><td>90.25</td><td>70.65</td><td>7.50</td><td>71 / 23</td><td class="gain-pos">+48</td></tr>
+            <tr><th>Geometry-only gate (34D MLP)</th><td>50.00</td><td>49.00</td><td>73.00</td><td>83.00</td><td>63.75</td><td>87.00</td><td>68.40</td><td>8.10</td><td>54 / 46</td><td class="gain-pos">+8</td></tr>
             <tr class="highlight"><th>S<sup>2</sup>Ctrl (Full)</th><td>49.25</td><td>56.00</td><td>73.50</td><td>86.00</td><td>66.19</td><td>89.75</td><td>70.90</td><td>7.85</td><td>75 / 19</td><td class="gain-pos">+56</td></tr>
+            <tr class="group-row"><td colspan="11">Steering scope and component ablations</td></tr>
+            <tr><th>Destination-only (no CTSA)</th><td>50.50</td><td>48.50</td><td>75.25</td><td>86.75</td><td>65.25</td><td>90.25</td><td>70.25</td><td>5.10</td><td>50 / 9</td><td class="gain-pos">+41</td></tr>
             <tr><th>w/o target redirection</th><td>49.25</td><td>50.75</td><td>75.25</td><td>87.25</td><td>65.63</td><td>89.50</td><td>70.40</td><td>4.90</td><td>54 / 5</td><td class="gain-pos">+49</td></tr>
-            <tr><th>w/o grasp recovery</th><td>49.50</td><td>55.50</td><td>72.00</td><td>86.00</td><td>65.75</td><td>90.25</td><td>70.65</td><td>7.50</td><td>71 / 23</td><td class="gain-pos">+48</td></tr>
             <tr><th>w/o destination redirection</th><td>42.25</td><td>52.25</td><td>71.00</td><td>85.50</td><td>62.75</td><td>88.50</td><td>67.90</td><td>2.55</td><td>23 / 14</td><td class="gain-pos">+9</td></tr>
+            <tr class="group-row"><td colspan="11">Grounding analysis</td></tr>
             <tr class="highlight-teal"><th>S<sup>2</sup>Ctrl + Oracle 3D anchors</th><td>52.00</td><td>50.75</td><td>74.25</td><td>86.25</td><td>65.81</td><td>90.00</td><td>70.65</td><td>6.80</td><td>67 / 5</td><td class="gain-pos">+62</td></tr>
           </tbody>
         </table>

@@ -101,9 +101,17 @@ Explore all five **1× Real-Time Wall-Clock (1080p, 30 FPS)** rollouts recorded 
 | Direct ($\pi_{0.5}$) | 41.00 | 47.25 | 73.25 | 87.00 | 62.13 | 89.25 | 67.55 | 0.00 | — | — |
 | S²Ctrl w/o CTSA | 43.00 | 59.25 | 61.75 | 75.25 | 59.81 | 80.00 | 63.85 | 21.90 | 111 / 197 | -86 |
 | Tuned heuristic (no CTSA) | 46.25 | 55.75 | 67.00 | 79.00 | 62.00 | 81.25 | 65.85 | 15.25 | 87 / 124 | -37 |
-| Destination-only (no CTSA) | 50.50 | 48.50 | 75.25 | 86.75 | 65.25 | 90.25 | 70.25 | 5.10 | 50 / 9 | +41 |
+| S²Ctrl w/o grasp recovery | 49.50 | 55.50 | 72.00 | 86.00 | 65.75 | 90.25 | 70.65 | 7.50 | 71 / 23 | +48 |
+| Geometry-only gate (34D MLP) | 50.00 | 49.00 | 73.00 | 83.00 | 63.75 | 87.00 | 68.40 | 8.10 | 54 / 46 | +8 |
 | **S²Ctrl (Full)** | 49.25 | 56.00 | 73.50 | 86.00 | **66.19** | 89.75 | **70.90** | 7.85 | **75 / 19** | **+56** |
+| Destination-only (no CTSA) | 50.50 | 48.50 | 75.25 | 86.75 | 65.25 | 90.25 | 70.25 | 5.10 | 50 / 9 | +41 |
+| w/o target redirection | 49.25 | 50.75 | 75.25 | 87.25 | 65.63 | 89.50 | 70.40 | 4.90 | 54 / 5 | +49 |
+| w/o destination redirection | 42.25 | 52.25 | 71.00 | 85.50 | 62.75 | 88.50 | 67.90 | 2.55 | 23 / 14 | +9 |
 | S²Ctrl + Oracle 3D anchors | 52.00 | 50.75 | 74.25 | 86.25 | 65.81 | 90.00 | 70.65 | 6.80 | 67 / 5 | +62 |
+
+<p align="center">
+  <img src="assets/fig_ctsa_selectivity.png" width="100%" alt="Intervention Selectivity Across Five Gate Architectures on Four Unseen LIBERO-90 Scenes">
+</p>
 
 ### 3. Live Concurrent Execution Cost (240 Matched Position & Task Episodes)
 
@@ -129,7 +137,7 @@ Explore all five **1× Real-Time Wall-Clock (1080p, 30 FPS)** rollouts recorded 
 | **Cross-VLA** | `Qwen3.8-27B` | LeRobot $\pi_{0.5}$ | +4.88 pp | 55.94% $\to$ 57.94% | **+2.00** ($3.13\times 10^{-4}$) | **45 / 6** |
 
 <details>
-<summary><b>Click to view CTSA Score Space, Step Savings (−37.6%), and Failure Breakdown (Figure 4)</b></summary>
+<summary><b>Click to view CTSA Score Space, Step Savings (−37.6%), and Harm Breakdown</b></summary>
 <p align="center">
   <img src="assets/fig4_xray.png" width="100%" alt="CTSA Score Space, Rescue Step Savings, and Harm Breakdown across 10,000 Pairs">
 </p>
@@ -144,6 +152,7 @@ S2Ctrl/
 ├── assets/
 │   ├── fig1_teaser.png             # Teaser & headline summary
 │   ├── fig2_arch.png               # S2Ctrl & CTSA architecture
+│   ├── fig_ctsa_selectivity.png    # Gate selectivity curves across 5 architectures (3 seeds)
 │   ├── fig3_systems.png            # Anchor delay sweep & Pareto efficiency frontier
 │   ├── fig4_xray.png               # CTSA score space, rescue step savings, harm taxonomy
 │   └── figA3_filmstrips.png        # Chronological qualitative MuJoCo rollouts
